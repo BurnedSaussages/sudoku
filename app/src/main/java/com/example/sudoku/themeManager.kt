@@ -1,6 +1,8 @@
 package com.example.sudoku
 
-object BackgroundManager {
+import android.graphics.Color
+
+object themeManager {
     private val lightBackgrounds = listOf(
         R.drawable.light_1,
         R.drawable.light_2,
@@ -16,9 +18,19 @@ object BackgroundManager {
         R.drawable.dark_5
     )
 
-    var isDarkMode = false // You can set this from Settings
+    var isDarkMode = true
+
     var backgroundResource: Int = R.drawable.light_1
         private set
+    var boardBackground: Int = Color.BLACK
+        private set
+    var boardForeground: Int = Color.GREEN
+        private set
+    var highlights: Int = Color.rgb(128,128,0)
+        private set
+    var bad: Int = Color.rgb(128,0,0)
+        private set
+
 
     fun updateBackground() {
         backgroundResource = if (isDarkMode) {
@@ -26,5 +38,21 @@ object BackgroundManager {
         } else {
             lightBackgrounds.random()
         }
+    }
+
+    fun updateBoardBackground(color: Int) {
+        boardBackground = color
+    }
+
+    fun updateBoardForeground(color: Int) {
+        boardForeground = color
+    }
+
+    fun updateHighlights(color: Int) {
+        highlights = color
+    }
+
+    fun updateBadColor(color: Int) {
+        bad = color
     }
 }

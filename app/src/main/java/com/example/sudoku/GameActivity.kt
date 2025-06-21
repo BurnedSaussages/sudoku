@@ -13,7 +13,7 @@ class GameActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityGameBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        binding.rootLayout.setBackgroundResource(BackgroundManager.backgroundResource)
+        binding.rootLayout.setBackgroundResource(themeManager.backgroundResource)
         binding.btnBack.setOnClickListener{
             finish()
             overridePendingTransition(0, 0)

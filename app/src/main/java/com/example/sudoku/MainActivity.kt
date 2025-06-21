@@ -19,8 +19,8 @@ class MainActivity : AppCompatActivity() {
 
         binding.tvTitle.setShadowLayer(4f, 0f, 0f, android.graphics.Color.BLACK)
 
-        BackgroundManager.updateBackground()
-        binding.rootLayout.setBackgroundResource(BackgroundManager.backgroundResource)
+        themeManager.updateBackground()
+        binding.rootLayout.setBackgroundResource(themeManager.backgroundResource)
 
         binding.btnSettings.setOnClickListener {
             val intent = Intent(this, SettingsActivity::class.java)
