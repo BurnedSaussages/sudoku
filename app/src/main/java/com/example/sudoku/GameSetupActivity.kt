@@ -1,6 +1,7 @@
 package com.example.sudoku
 
 import android.annotation.SuppressLint
+import android.content.Intent
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.view.MotionEvent
@@ -16,15 +17,12 @@ class GameSetupActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityGameSetupBinding
 
-    private val numRows = 6
-    private val numCols = 6
+    private val numRows = 5
+    private val numCols = 5
 
     private lateinit var cells: Array<Array<TextView?>>
 
     private var selectedDifficulty = 1 // 1 to 3 stars
-
-    private var dragStartRow = -1
-    private var dragStartCol = -1
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -146,7 +144,13 @@ class GameSetupActivity : AppCompatActivity() {
                 Toast.LENGTH_SHORT
             ).show()
 
-            // TODO: Generate, save, create puzzle etc.
+            val intent = Intent(this, GameActivity::class.java).apply {
+                putExtra("difficulty", selectedDifficulty)
+                putExtra("rows", selectedRows)
+                putExtra("cols", selectedCols)
+            }
+            startActivity(intent)
+            overridePendingTransition(0, 0)
         }
     }
 
@@ -196,7 +200,8 @@ class GameSetupActivity : AppCompatActivity() {
         val width = endCol - startCol + 1
         val height = endRow - startRow + 1
 
-        val validSelection = width >= 2 && height >= 2
+        var validSelection = width >= 2 && height >= 2
+        if (width == 5 && height == 5) {validSelection = false}
 
         for (row in 0 until numRows) {
             for (col in 0 until numCols) {
