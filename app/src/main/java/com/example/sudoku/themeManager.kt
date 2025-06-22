@@ -18,7 +18,7 @@ object themeManager {
         R.drawable.dark_5
     )
 
-    var isDarkMode = true
+    var isDarkMode = false
 
     var backgroundResource: Int = R.drawable.light_1
         private set
